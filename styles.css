@@ -1,0 +1,969 @@
+:root {
+    --bg-color: #FFFFFF;
+    --text-color: #121212;
+}
+
+/* 다크모드 변수 */
+:root.dark {
+    --bg-color: rgb(61, 61, 61);
+    --text-color: #FFFFFF;
+}
+
+body.dark {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+body.dark #hero {
+    background: rgb(61, 61, 61);
+}
+
+body.dark .site-nav {
+    background-color: rgba(61, 61, 61, 0.95);
+}
+
+body.dark .text-black {
+    color: white !important;
+}
+
+body.dark .text-black\/40 {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+body.dark .text-black\/50 {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+body.dark .text-black\/20 {
+    color: rgba(255, 255, 255, 0.2) !important;
+}
+
+body.dark .bg-white {
+    background-color: rgb(61, 61, 61) !important;
+}
+
+/* 다크모드에서 오른쪽 텍스트 영역의 텍스트를 원래 색상에서 살짝 밝게 */
+body.dark .lg\:col-span-7 .rotating-text-speak {
+    color: #7a6bf5 !important;
+}
+
+body.dark .lg\:col-span-7 .rotating-text-caption {
+    color: #4a52b8 !important;
+}
+
+body.dark .lg\:col-span-7 .rotating-text-counsel {
+    color: #7a7fd4 !important;
+}
+
+/* CTA 섹션 배경색 조정 - 라이트 모드는 밝게, 다크 모드는 어둡게 */
+section.py-60[style*="background-color"] {
+    background-color: #FBFBFB !important;
+}
+
+body.dark section.py-60[style*="background-color"] {
+    background-color: #616161 !important;
+}
+
+body.dark section.bg-\[#FBFBFB\] .text-black\/20 {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+body.dark section.bg-\[#FBFBFB\] .text-black\/50 {
+    color: rgba(255, 255, 255, 1) !important;
+}
+
+body.dark section.bg-\[#FBFBFB\] h2 {
+    color: white !important;
+    font-weight: 900 !important;
+    opacity: 1 !important;
+}
+
+body.dark section.bg-\[#FBFBFB\] .cta-primary.bg-black {
+    background-color: white !important;
+    color: rgb(61, 61, 61) !important;
+}
+
+body.dark section.bg-\[#FBFBFB\] .cta-primary.bg-black.text-white {
+    color: rgb(61, 61, 61) !important;
+}
+
+body.dark section.bg-\[#FBFBFB\] .cta-primary:hover {
+    background-color: rgba(172, 103, 103, 0.9) !important;
+}
+
+body.dark section.bg-\[#FBFBFB\] .cta-secondary {
+    border-color: white !important;
+    color: white !important;
+    background-color: transparent !important;
+}
+
+body.dark section.bg-\[#FBFBFB\] .cta-secondary:hover {
+    background-color: white !important;
+    color: rgb(61, 61, 61) !important;
+}
+
+body.dark .border-black\/\[0\.03\] {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark .stats-bg {
+    background: linear-gradient(180deg, rgb(61, 61, 61) 0%, rgb(61, 61, 61) 100%);
+}
+
+body.dark .services-bg {
+    background: rgb(61, 61, 61);
+}
+
+body.dark .features-bg {
+    background: linear-gradient(135deg, rgb(61, 61, 61) 0%, rgb(61, 61, 61) 50%, rgb(61, 61, 61) 100%);
+}
+
+body.dark .bg-black {
+    background-color: white !important;
+}
+
+/* 푸터는 예외 처리 */
+body.dark footer.bg-black {
+    background-color: rgb(61, 61, 61) !important;
+}
+
+body.dark .bg-black.text-white {
+    color: #121212 !important;
+}
+
+/* 푸터의 텍스트는 흰색 유지 */
+body.dark footer.bg-black.text-white {
+    color: white !important;
+}
+
+body.dark .border-black {
+    border-color: white !important;
+}
+
+body.dark .border-black.text-sm {
+    color: white !important;
+}
+
+body.dark .bg-black\/90:hover {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.dark .hover\:bg-black:hover {
+    background-color: white !important;
+}
+
+body.dark .hover\:text-white:hover {
+    color: #121212 !important;
+}
+
+body.dark footer {
+    background-color: rgb(61, 61, 61) !important;
+}
+
+body.dark footer,
+body.dark footer * {
+    color: white !important;
+}
+
+body.dark footer .text-white\/60 {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+body.dark footer .text-white\/80 {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+body.dark footer .text-white\/40 {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+body.dark footer svg {
+    stroke: currentColor !important;
+    color: currentColor !important;
+}
+
+body.dark .reveal-mask {
+    background-color: rgb(61, 61, 61);
+}
+
+body.dark .img-container {
+    background-color: rgb(61, 61, 61) !important;
+}
+
+body.dark .bg-\[#F5F5F5\] {
+    background-color: rgb(61, 61, 61) !important;
+}
+
+/* 다크모드 토글 스위치 */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch #input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #2196f3;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.sun-moon {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: yellow;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+}
+
+#input:checked + .slider {
+    background-color: black;
+}
+
+#input:focus + .slider {
+    box-shadow: 0 0 1px #2196f3;
+}
+
+#input:checked + .slider .sun-moon {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+    background-color: white;
+    -webkit-animation: rotate-center 0.6s ease-in-out both;
+    animation: rotate-center 0.6s ease-in-out both;
+}
+
+.moon-dot {
+    opacity: 0;
+    transition: 0.4s;
+    fill: gray;
+}
+
+#input:checked + .slider .sun-moon .moon-dot {
+    opacity: 1;
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round .sun-moon {
+    border-radius: 50%;
+}
+
+#moon-dot-1 {
+    left: 10px;
+    top: 3px;
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    z-index: 4;
+}
+
+#moon-dot-2 {
+    left: 2px;
+    top: 10px;
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    z-index: 4;
+}
+
+#moon-dot-3 {
+    left: 16px;
+    top: 18px;
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    z-index: 4;
+}
+
+#light-ray-1 {
+    left: -8px;
+    top: -8px;
+    position: absolute;
+    width: 43px;
+    height: 43px;
+    z-index: -1;
+    fill: white;
+    opacity: 10%;
+}
+
+#light-ray-2 {
+    left: -50%;
+    top: -50%;
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    z-index: -1;
+    fill: white;
+    opacity: 10%;
+}
+
+#light-ray-3 {
+    left: -18px;
+    top: -18px;
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    z-index: -1;
+    fill: white;
+    opacity: 10%;
+}
+
+.cloud-light {
+    position: absolute;
+    fill: #eee;
+    animation-name: cloud-move;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+}
+
+.cloud-dark {
+    position: absolute;
+    fill: #ccc;
+    animation-name: cloud-move;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+    animation-delay: 1s;
+}
+
+#cloud-1 {
+    left: 30px;
+    top: 15px;
+    width: 40px;
+}
+
+#cloud-2 {
+    left: 44px;
+    top: 10px;
+    width: 20px;
+}
+
+#cloud-3 {
+    left: 18px;
+    top: 24px;
+    width: 30px;
+}
+
+#cloud-4 {
+    left: 36px;
+    top: 18px;
+    width: 40px;
+}
+
+#cloud-5 {
+    left: 48px;
+    top: 14px;
+    width: 20px;
+}
+
+#cloud-6 {
+    left: 22px;
+    top: 26px;
+    width: 30px;
+}
+
+@keyframes cloud-move {
+    0% {
+        transform: translateX(0px);
+    }
+
+    40% {
+        transform: translateX(4px);
+    }
+
+    80% {
+        transform: translateX(-4px);
+    }
+
+    100% {
+        transform: translateX(0px);
+    }
+}
+
+.stars {
+    transform: translateY(-32px);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.star {
+    fill: white;
+    position: absolute;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+    animation-name: star-twinkle;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+
+#input:checked + .slider .stars {
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+    opacity: 1;
+}
+
+#star-1 {
+    width: 20px;
+    top: 2px;
+    left: 3px;
+    animation-delay: 0.3s;
+}
+
+#star-2 {
+    width: 6px;
+    top: 16px;
+    left: 3px;
+}
+
+#star-3 {
+    width: 12px;
+    top: 20px;
+    left: 10px;
+    animation-delay: 0.6s;
+}
+
+#star-4 {
+    width: 18px;
+    top: 0px;
+    left: 18px;
+    animation-delay: 1.3s;
+}
+
+@keyframes star-twinkle {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.2);
+    }
+
+    80% {
+        transform: scale(0.8);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes rotate-center {
+    0% {
+        transform: translateX(26px) rotate(0);
+    }
+    100% {
+        transform: translateX(26px) rotate(360deg);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: none; /* 커스텀 커서를 위해 기본 커서 숨김 */
+    overflow-x: hidden;
+}
+
+/* 커스텀 마그네틱 커서 */
+#custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background-color: transparent;
+    border: 2px solid white;
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1), 
+                height 0.4s cubic-bezier(0.23, 1, 0.32, 1), 
+                transform 0.1s ease;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+/* 다크모드에서 커서 색상 변경 */
+body.dark #custom-cursor {
+    background-color: white;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+    mix-blend-mode: difference;
+}
+
+#cursor-text {
+    font-size: 10px;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: none;
+    z-index: 10000;
+    position: relative;
+}
+
+/* 라이트 모드에서 커서 텍스트 색상 - 커서 배경이 투명하므로 텍스트는 검정색 */
+#custom-cursor #cursor-text {
+    color: black !important;
+}
+
+/* 다크 모드에서 커서 텍스트 색상 - 커서 배경이 흰색이므로 텍스트는 검은색 */
+body.dark #custom-cursor #cursor-text {
+    color: black !important;
+}
+
+.cursor-active {
+    width: 100px !important;
+    height: 100px !important;
+    transform: translate(-50px, -50px);
+}
+
+/* 텍스트 애니메이션 및 마스크 */
+.reveal-mask {
+    position: absolute;
+    inset: 0;
+    background-color: white;
+    transform-origin: right;
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-mask.active {
+    transform: scaleX(0);
+}
+
+.parallax-item {
+    will-change: transform;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 부드러운 호버 전환 */
+.nav-item:hover {
+    text-decoration: line-through;
+}
+
+.img-container img {
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), filter 1s ease;
+}
+
+/* 스크롤 선 애니메이션 */
+.line-grow {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.line-grow.active {
+    transform: scaleX(1);
+}
+
+@keyframes scrollLine {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+.scroll-indicator {
+    height: 80px;
+    width: 1px;
+    background: rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+.scroll-indicator::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    animation: scrollLine 2s infinite cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+/* 네비게이션 로고 스타일 */
+.site-nav {
+    isolation: isolate;
+    transform: translateY(-100%);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-nav.visible {
+    transform: translateY(0);
+}
+
+.logo-container {
+    mix-blend-mode: normal;
+}
+
+.logo-container img {
+    display: block;
+    mix-blend-mode: normal;
+    filter: none;
+}
+
+/* 히어로 섹션 - 깔끔한 스타일 */
+#hero {
+    background: #ffffff;
+}
+
+/* 텍스트 순환 (흰색 배경) */
+.text-rotator-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.text-rotator-container {
+    position: relative;
+    width: 100%;
+    height: 348px;
+    overflow: visible;
+}
+
+@media (min-width: 1024px) {
+    .text-rotator-container {
+        height: 510px;
+    }
+}
+
+.text-rotator-track {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.text-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    height: 348px;
+    flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+    .text-item {
+        height: 520px;
+    }
+}
+
+.rotating-text {
+    font-size: clamp(5rem, 15vw, 14rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+/* 로고 색상 */
+.rotating-text-speak {
+    color: #655bec;
+}
+
+/* SPEAK 텍스트만 왼쪽 정렬 */
+.text-item-speak {
+    justify-content: flex-start;
+    padding-left: 0;
+    margin-left: -4rem;
+    transform: translateY(-15px);
+}
+
+@media (min-width: 1024px) {
+    .text-item-speak {
+        margin-left: -8rem;
+    }
+}
+
+/* CAPTION 텍스트 위치 조정 */
+.text-item-caption {
+    transform: translateY(-3px);
+}
+
+/* COUNSEL 텍스트 위치 조정 */
+.text-item-counsel {
+    transform: translateY(5px);
+}
+
+.rotating-text-caption {
+    color: #323a96;
+}
+
+.rotating-text-counsel {
+    color: #6166c4;
+}
+
+#hero {
+    overflow: visible;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.service-card h3 {
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.service-image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.service-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card:hover .service-image-container img {
+    transform: scale(1.1);
+}
+
+.service-card.rotating-active {
+    transform: scale(1.05) translateY(-4px);
+    z-index: 10;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.service-card.rotating-active .service-image-container {
+    opacity: 1 !important;
+}
+
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-column-right {
+        gap: 1rem;
+    }
+}
+
+/* CTA 버튼 스타일 */
+.cta-primary {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.cta-secondary {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+}
+
+.cta-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* 통계 섹션 배경 */
+.stats-bg {
+    background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+    position: relative;
+}
+
+.stats-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.03) 1px, transparent 0);
+    background-size: 24px 24px;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* 서비스 섹션 배경 */
+.services-bg {
+    background: #ffffff;
+    position: relative;
+}
+
+.services-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+}
+
+/* CAPTION 섹션 특별 배경 */
+.caption-bg {
+    position: relative;
+}
+
+.caption-bg::before {
+    content: '';
+    position: absolute;
+    top: -20vh;
+    left: 0;
+    right: 0;
+    bottom: -20vh;
+    background: linear-gradient(180deg, transparent 0%, rgba(248, 249, 250, 0.15) 20%, rgba(248, 249, 250, 0.15) 80%, transparent 100%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 다크모드에서 CAPTION 섹션 그라데이션 제거 */
+body.dark .caption-bg::before {
+    background: transparent;
+}
+
+/* CAPTION 섹션 왼쪽 텍스트 영역 왼쪽으로 이동 */
+.caption-text-left {
+    transform: translateX(-6rem);
+}
+
+@media (max-width: 1023px) {
+    .caption-text-left {
+        transform: none;
+    }
+}
+
+/* 히어로 섹션 오른쪽 텍스트 영역 왼쪽으로 이동 */
+.hero-text-right {
+    transform: translateX(-4rem);
+}
+
+@media (max-width: 1023px) {
+    .hero-text-right {
+        transform: none;
+    }
+}
+
+/* 주요 특징 섹션 배경 */
+.features-bg {
+    background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 50%, #fafafa 100%);
+    position: relative;
+}
+
+.features-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(45deg, transparent 48%, rgba(0, 0, 0, 0.015) 49%, rgba(0, 0, 0, 0.015) 51%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(0, 0, 0, 0.015) 49%, rgba(0, 0, 0, 0.015) 51%, transparent 52%);
+    background-size: 40px 40px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* 아코디언 UI 스타일 */
+.accordion-container {
+    margin-bottom: 40px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.accordion-header:hover {
+    opacity: 0.7;
+}
+
+.accordion-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+.accordion-icon {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--text-color);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    margin-left: 20px;
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(45deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-content-inner {
+    padding: 0 0 20px 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+body.dark .accordion-content-inner {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+body.dark .accordion-item {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark .accordion-title {
+    color: white;
+}
+
+body.dark .accordion-icon {
+    color: white;
+}

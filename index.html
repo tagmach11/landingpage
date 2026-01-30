@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AX2 — 실시간 AI 번역 플랫폼</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 커스텀 커서 -->
+    <div id="custom-cursor">
+        <span id="cursor-text">VIEW</span>
+    </div>
+
+    <!-- 네비게이션 -->
+    <nav class="site-nav fixed top-0 w-full z-50 px-8 py-8 flex justify-between items-center pointer-events-none">
+        <div class="pointer-events-auto nav-trigger logo-container">
+            <img src="assets/logoAX2.png" alt="STUDIO.B" class="h-8 w-auto">
+        </div>
+        <div class="flex items-center gap-12 text-[11px] font-black tracking-[0.4em] pointer-events-auto text-black">
+            <a class="nav-item nav-trigger uppercase" href="#speak">Speak</a>
+            <a class="nav-item nav-trigger uppercase" href="#caption">Caption</a>
+            <a class="nav-item nav-trigger uppercase" href="#counsel">Counsel</a>
+            <label class="switch pointer-events-auto">
+                <input id="input" type="checkbox" />
+                <div class="slider round">
+                    <div class="sun-moon">
+                        <svg id="moon-dot-1" class="moon-dot" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="moon-dot-2" class="moon-dot" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="moon-dot-3" class="moon-dot" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="light-ray-1" class="light-ray" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="light-ray-2" class="light-ray" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="light-ray-3" class="light-ray" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-1" class="cloud-dark" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-2" class="cloud-dark" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-3" class="cloud-dark" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-4" class="cloud-light" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-5" class="cloud-light" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                        <svg id="cloud-6" class="cloud-light" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="50"></circle>
+                        </svg>
+                    </div>
+                    <div class="stars">
+                        <svg id="star-1" class="star" viewBox="0 0 20 20">
+                            <path
+                                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                            ></path>
+                        </svg>
+                        <svg id="star-2" class="star" viewBox="0 0 20 20">
+                            <path
+                                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                            ></path>
+                        </svg>
+                        <svg id="star-3" class="star" viewBox="0 0 20 20">
+                            <path
+                                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                            ></path>
+                        </svg>
+                        <svg id="star-4" class="star" viewBox="0 0 20 20">
+                            <path
+                                d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"
+                            ></path>
+                        </svg>
+                    </div>
+                </div>
+            </label>
+            <a href="https://ax2.lx2.kr/inquiry.jsp" target="_blank" class="nav-trigger px-4 py-2 bg-black text-white text-[11px] font-black tracking-[0.4em] uppercase hover:bg-black/90 transition-all">
+                도입하기
+            </a>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <section id="hero" class="h-screen flex flex-col justify-center px-8 lg:px-0 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center h-full">
+            <!-- 왼쪽: AX2 로고 및 설명 -->
+            <div class="lg:col-span-5 px-8 lg:pl-60 lg:pr-12">
+                <div class="mb-16">
+                    <div class="flex items-center gap-3 justify-center lg:justify-start">
+                        <div class="h-[1px] bg-black line-grow active w-10"></div>
+                        <span class="text-[17px] lg:text-[17px] font-bold tracking-[0.5em] text-black/40 uppercase">실시간 AI 번역 서비스</span>
+                    </div>
+                    
+                    <h1 class="text-[clamp(72px,7.5vw,120px)] font-black leading-[0.85] tracking-tighter text-center lg:text-left">
+                        <span class="flex items-center gap-[2vw] mt-4 justify-center lg:justify-start">
+                            <img src="assets/logoAX2.png" alt="AX2" class="h-[1.4em] w-auto">
+                        </span>
+                    </h1>
+                </div>
+                <div class="text-sm font-medium leading-relaxed text-black/50 text-center lg:text-left">
+                   
+                </div>
+            </div>
+            <!-- 오른쪽: 흰색 배경에 텍스트 순환 -->
+            <div class="lg:col-span-7 h-full bg-white flex items-center justify-start px-8 lg:pl-0 lg:pr-12 hero-text-right">
+               <div class="text-rotator-wrapper relative w-full flex items-center justify-start">
+                   <!-- 텍스트 순환 영역 -->
+                   <div class="text-rotator-container relative overflow-hidden">
+                       <div class="text-rotator-track flex flex-col transition-transform duration-700 ease-in-out">
+                           <div class="text-item text-item-speak flex-shrink-0 flex items-center justify-center">
+                               <h2 class="rotating-text rotating-text-speak">SPEAK</h2>
+                           </div>
+                           <div class="text-item text-item-caption flex-shrink-0 flex items-center justify-center">
+                               <h2 class="rotating-text rotating-text-caption">CAPTION</h2>
+                           </div>
+                           <div class="text-item text-item-counsel flex-shrink-0 flex items-center justify-center">
+                               <h2 class="rotating-text rotating-text-counsel">COUNSEL</h2>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 right-8 flex flex-col items-center gap-4 opacity-30 z-20">
+            <div class="scroll-indicator"></div>
+            <span class="text-[9px] font-black tracking-widest rotate-90 origin-right translate-y-8 uppercase">Scroll</span>
+        </div>
+    </section>
+
+    <!-- 통계 섹션 -->
+    <section class="py-32 px-8 lg:px-20 border-y border-black/[0.03] stats-bg">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-16">
+                <div class="text-center lg:text-left">
+                    <div class="text-5xl lg:text-6xl font-black tracking-tighter mb-2">20+</div>
+                    <div class="text-[15px] font-bold tracking-[0.4em] text-black/40 uppercase">언어 지원</div>
+                </div>
+                <div class="text-center lg:text-left">
+                    <div class="text-5xl lg:text-6xl font-black tracking-tighter mb-2">97.8%</div>
+                    <div class="text-[15px] font-bold tracking-[0.4em] text-black/40 uppercase">번역 정확도</div>
+                </div>
+                <div class="text-center lg:text-left">
+                    <div class="text-5xl lg:text-6xl font-black tracking-tighter mb-2">0.2s</div>
+                    <div class="text-[15px] font-bold tracking-[0.4em] text-black/40 uppercase">응답 속도</div>
+                </div>
+                <div class="text-center lg:text-left">
+                    <div class="text-5xl lg:text-6xl font-black tracking-tighter mb-2">24/7</div>
+                    <div class="text-[15px] font-bold tracking-[0.4em] text-black/40 uppercase">상시 운영</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 쇼케이스 섹션 (Services) -->
+    <section class="py-40 px-8 lg:px-20 services-bg">
+        <div class="max-w-screen-2xl mx-auto">
+            
+            <!-- SPEAK -->
+            <div id="speak" class="project-item relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-start parallax-item mb-[60vh]" data-speed="-1">
+                <div class="lg:col-span-8 group">
+                    <a href="https://ax2.lx2.kr/index.jsp" target="_blank" class="img-container relative aspect-[16/9] overflow-hidden rounded-sm bg-[#F5F5F5] project-trigger block cursor-pointer">
+                        <img src="assets/speakscreen.png" class="w-full h-full object-contain" alt="SPEAK">
+                        <div class="reveal-mask"></div>
+                    </a>
+                </div>
+                <div class="lg:col-span-4 pt-4 space-y-6">
+                    <div>
+                        <span class="text-[9px] font-black tracking-[0.4em] text-black/20 mb-2 block uppercase">Service / 01</span>
+                        <div class="mb-4">
+                            <img src="assets/speaklogo.png" alt="SPEAK" class="h-10 w-auto">
+                        </div>
+                        <div class="flex gap-2 mb-6">
+                            <span class="text-xs font-bold px-3 py-1 border border-black/5 rounded-full text-black/40 uppercase">Realtime</span>
+                            <span class="text-xs font-bold px-3 py-1 border border-black/5 rounded-full text-black/40 uppercase">Speech</span>
+                            <span class="text-xs font-bold px-3 py-1 border border-black/5 rounded-full text-black/40 uppercase">Translate</span>
+                        </div>
+                        <div class="accordion-container">
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title">실시간 음성 인식 및 자막 제공</div>
+                                    <div class="accordion-icon">+</div>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-content-inner">
+                                        AX2 Speak는 사용자의 음성을 실시간으로 인식하여 텍스트 자막으로 즉시 변환하는 서비스입니다. 발화와 동시에 자막이 생성되어 청중이 내용을 놓치지 않고 바로 이해할 수 있도록 지원합니다. 강의나 회의처럼 즉각적인 전달이 중요한 환경에서 효과적으로 활용할 수 있습니다.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title">다국어 실시간 번역 통역</div>
+                                    <div class="accordion-icon">+</div>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-content-inner">
+                                        음성으로 입력된 내용을 선택한 언어로 동시에 번역하여 자막 형태로 제공하는 실시간 통역 기능입니다. 언어가 다른 사용자들도 동일한 내용을 같은 시간에 이해할 수 있도록 지원하여 글로벌 환경에서의 소통 효율을 높입니다. 별도의 통역 장비 없이도 자연스러운 다국어 커뮤니케이션이 가능합니다.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title">강의·회의 중심 커뮤니케이션 최적화</div>
+                                    <div class="accordion-icon">+</div>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-content-inner">
+                                        강의, 세미나, 회의, 웨비나 등 다수가 참여하는 실시간 환경에 최적화된 서비스입니다. 발표자는 전달에 집중할 수 있고, 청중은 언어 장벽 없이 내용을 이해할 수 있어 전반적인 커뮤니케이션 품질을 향상시킵니다.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://ax2.lx2.kr/index.jsp" class="inline-flex items-center gap-3 bg-black text-white px-4 py-2 text-xs font-black tracking-widest uppercase nav-trigger hover:gap-5 hover:bg-black/90 transition-all mt-6">
+                        자세히 보기 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CAPTION -->
+            <div id="caption" class="project-item relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-start parallax-item caption-bg mb-[60vh]" data-speed="-1">
+                <div class="lg:col-span-4 pt-4 space-y-6 px-8 lg:pl-0 lg:pr-0 caption-text-left">
+                    <div>
+                        <span class="text-[9px] font-black tracking-[0.4em] text-black/20 mb-2 block uppercase">Service / 02</span>
+                        <div class="mb-4">
+                            <img src="assets/captionlogo.png" alt="CAPTION" class="h-10 w-auto">
+                        </div>
+                        <div class="flex gap-2 mb-6">
+                            <span class="text-xs font-bold px-3 py-1 border border-black/5 rounded-full text-black/40 uppercase">Video</span>
+                            <span class="text-xs font-bold px-3 py-1 border border-black/5 rounded-full text-black/40 uppercase">Subtitle</span>
+                            <span class="text-xs font-bold px-3 py-1 border border-black/5 rounded-full text-black/40 uppercase">Multilang</span>
+                        </div>
+                        <div class="accordion-container">
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title">자동 자막 생성</div>
+                                    <div class="accordion-icon">+</div>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-content-inner">
+                                        AX2 Caption은 녹화된 영상이나 오디오 파일을 업로드하면 음성을 자동으로 분석하여 자막을 생성하는 서비스입니다. 수작업으로 자막을 제작해야 했던 과정을 자동화하여 콘텐츠 제작에 소요되는 시간과 비용을 크게 절감할 수 있습니다. 다양한 형식의 콘텐츠에 유연하게 적용이 가능합니다.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title">다국어 자막 번역</div>
+                                    <div class="accordion-icon">+</div>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-content-inner">
+                                        생성된 자막을 여러 언어로 자동 번역하여 하나의 콘텐츠를 글로벌 콘텐츠로 확장할 수 있습니다. 언어별 자막을 별도로 제작할 필요 없이, 하나의 원본으로 다양한 국가의 사용자에게 동일한 메시지를 전달할 수 있습니다. 글로벌 교육 및 마케팅 콘텐츠에 적합합니다.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title">타임라인 기반 자막 정렬 및 편집</div>
+                                    <div class="accordion-icon">+</div>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-content-inner">
+                                        자막은 영상의 타임라인에 맞춰 자동으로 정렬되어 자연스러운 시청 경험을 제공합니다. 필요 시 자막 내용을 직접 수정하거나 보완할 수 있어 완성도를 높일 수 있습니다. 즉시 활용 가능한 자막 결과물을 제공하는 것이 특징입니다.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://ax2.lx2.kr/caption.jsp" class="inline-flex items-center gap-3 bg-black text-white px-4 py-2 text-xs font-black tracking-widest uppercase nav-trigger hover:gap-5 hover:bg-black/90 transition-all mt-6">
+                        자세히 보기 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+                <div class="lg:col-span-8 group px-8 lg:px-0">
+                    <a href="https://ax2.lx2.kr/caption.jsp" target="_blank" class="img-container relative aspect-[16/9] overflow-hidden rounded-sm bg-[#F5F5F5] project-trigger block cursor-pointer">
+                        <img src="assets/captionscreen.png" class="w-full h-full object-contain" alt="CAPTION">
+                        <div class="reveal-mask"></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- COUNSEL -->
+            <div id="counsel" class="project-item relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-start parallax-item mb-[60vh]" data-speed="-1">
+                <div class="lg:col-span-8 group">
+                    <a href="https://ax2.lx2.kr/cc.jsp" target="_blank" class="img-container relative aspect-[16/9] overflow-hidden rounded-sm bg-[#F5F5F5] project-trigger block cursor-pointer">
+                        <img src="assets/counselscreen.png" class="w-full h-full object-contain" alt="COUNSEL">
+                        <div class="reveal-mask"></div>
+                    </a>
+                </div>
+                <div class="lg:col-span-4 pt-4 space-y-6">
+                    <div>
+                        <span class="text-[9px] font-black tracking-[0.4em] text-black/20 mb-2 block uppercase">Service / 03</span>
+                        <div class="mb-4">
+                            <img src="assets/counsellogo.png" alt="COUNSEL" class="h-10 w-auto">
+                        </div>
+                        <div class="flex gap-2 mb-6">
+                            <span class="text-xs font-bold px-3 py-1 border border-black/5 rounded-full text-black/40 uppercase">Realtime</span>
+                            <span class="text-xs font-bold px-3 py-1 border border-black/5 rounded-full text-black/40 uppercase">Support</span>
+                            <span class="text-xs font-bold px-3 py-1 border border-black/5 rounded-full text-black/40 uppercase">Multilang</span>
+                        </div>
+                        <div class="accordion-container">
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title">대화 맥락 이해 기반 기록</div>
+                                    <div class="accordion-icon">+</div>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-content-inner">
+                                        AX2 Counsel은 상담 및 대화 상황에서 이루어지는 발화를 단순히 기록하는 것을 넘어, 대화의 흐름과 맥락을 이해하여 텍스트로 정리하는 서비스입니다. 상담 과정 전반을 구조적으로 파악할 수 있어 상담자가 보다 체계적으로 상담을 진행할 수 있도록 지원합니다.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title">상담 핵심 내용 및 키워드 정리</div>
+                                    <div class="accordion-icon">+</div>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-content-inner">
+                                        상담 중 오가는 대화에서 주요 내용과 핵심 키워드를 자동으로 정리하여 제공합니다. 이를 통해 상담 이후에도 중요한 내용을 빠르게 확인할 수 있으며, 기록 누락이나 해석의 오류를 줄일 수 있습니다. 상담 품질과 업무 효율을 동시에 향상시킵니다.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <div class="accordion-header">
+                                    <div class="accordion-title">다국어 상담 환경 지원</div>
+                                    <div class="accordion-icon">+</div>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-content-inner">
+                                        언어가 다른 상담자와 내담자 간의 소통을 지원하여 다국어 환경에서도 원활한 상담이 가능하도록 돕습니다. 번역을 통해 언어적 장벽을 낮추고, 상담의 본질인 이해와 공감에 집중할 수 있는 환경을 제공합니다.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://ax2.lx2.kr/cc.jsp" class="inline-flex items-center gap-3 bg-black text-white px-4 py-2 text-xs font-black tracking-widest uppercase nav-trigger hover:gap-5 hover:bg-black/90 transition-all mt-6">
+                        자세히 보기 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 주요 특징 섹션 -->
+    <section class="py-40 px-8 lg:px-20 features-bg">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="mb-20 text-center">
+                <span class="text-[10px] font-bold tracking-[0.8em] text-black/20 mb-4 block uppercase">Why AX2</span>
+                <h2 class="text-3xl lg:text-5xl font-black tracking-tighter uppercase mb-6">핵심 가치</h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-20">
+                <div>
+                    <div class="h-px bg-black/10 mb-6"></div>
+                    <h3 class="text-xl font-black tracking-tight uppercase mb-4">실시간 처리</h3>
+                    <p class="text-sm leading-relaxed text-black/50">
+                        음성 입력과 동시에 인식 및 번역이 이루어져 지연 없는 자연스러운 소통을 제공합니다.
+                    </p>
+                </div>
+                <div>
+                    <div class="h-px bg-black/10 mb-6"></div>
+                    <h3 class="text-xl font-black tracking-tight uppercase mb-4">다국어 지원</h3>
+                    <p class="text-sm leading-relaxed text-black/50">
+                        100개 이상의 언어를 지원하며, 정확하고 자연스러운 번역 품질을 보장합니다.
+                    </p>
+                </div>
+                <div>
+                    <div class="h-px bg-black/10 mb-6"></div>
+                    <h3 class="text-xl font-black tracking-tight uppercase mb-4">AI 기반 정확도</h3>
+                    <p class="text-sm leading-relaxed text-black/50">
+                        최신 AI 기술로 문맥을 이해하고 정확한 번역을 제공하여 오해 없는 소통을 가능하게 합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA 섹션 -->
+    <section class="py-60 px-8 lg:px-20 border-y border-black/[0.03]" style="background-color: #616161;">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-[10px] font-bold tracking-[0.8em] text-black/20 mb-6 block uppercase">Ready to Start?</span>
+            <h2 class="text-4xl lg:text-6xl font-bold tracking-tight leading-[1.2] mb-8">
+                지금 바로 시작하세요
+            </h2>
+            <p class="text-lg text-black/50 mb-12 max-w-2xl mx-auto">
+                실시간 AI 번역으로 언어의 장벽을 넘어보세요. <br />
+                무료로 시작하고 즉시 체험해보실 수 있습니다.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://ax2.lx2.kr/index.jsp" target="_blank" class="cta-primary px-10 py-5 bg-black text-white text-sm font-bold tracking-widest uppercase hover:bg-black/90 transition-all nav-trigger inline-block text-center">
+                    무료 체험 시작
+                </a>
+                <a href="https://ax2.lx2.kr/inquiry.jsp" target="_blank" class="cta-secondary px-10 py-5 border border-black text-sm font-bold tracking-widest uppercase hover:bg-black hover:text-white transition-all nav-trigger inline-block text-center">
+                    도입문의 
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="py-32 px-8 lg:px-20 bg-black text-white">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between items-start gap-16 mb-24">
+                <div class="space-y-6">
+                    <div>
+                        <img src="assets/logoAX2.png" alt="AX2" class="h-8 w-auto mb-6 opacity-80">
+                    </div>
+                    <p class="text-sm text-white/60 leading-relaxed max-w-md">
+                        실시간 AI 번역 플랫폼으로<br />
+                        언어의 장벽을 넘어 더 넓은 세상과 소통하세요.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col lg:flex-row gap-16 lg:gap-20">
+                    <div class="space-y-4">
+                        <p class="text-[10px] font-black tracking-[0.4em] text-white/40 uppercase mb-4">Contact</p>
+                        <a href="mailto:leo4@4csoft.com" class="flex items-center gap-3 text-base text-white/80 hover:text-white transition-colors nav-trigger">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            leo4@4csoft.com
+                        </a>
+                        <div class="flex items-center gap-3 text-base text-white/60">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            02-544-2822
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <p class="text-[10px] font-black tracking-[0.4em] text-white/40 uppercase mb-4">Services</p>
+                        <div class="flex flex-col gap-3">
+                            <a href="#speak" class="text-sm text-white/60 hover:text-white transition-colors nav-trigger">Speak</a>
+                            <a href="#caption" class="text-sm text-white/60 hover:text-white transition-colors nav-trigger">Caption</a>
+                            <a href="#counsel" class="text-sm text-white/60 hover:text-white transition-colors nav-trigger">Counsel</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-bold tracking-widest text-white/40">
+                <div>© 2026 4CSoft. All rights reserved.</div>
+                <div class="flex gap-6">
+                    <a href="https://ax2.lx2.kr/inquiry.jsp" target="_blank" class="hover:text-white transition-colors nav-trigger">도입 문의</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
